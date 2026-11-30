@@ -517,8 +517,3 @@ a { color: #f59e0b; }
     -webkit-overflow-scrolling: touch;
   }
 }
-
-/* Keep About paragraphs to a readable line length */
-#about p:not(.section-label) {
-  max-width: 75ch;
-}
