@@ -2,7 +2,7 @@
 
 Source for my portfolio: **https://hawkode.github.io**
 
-Projects, labs, tools and guides across IAM, security and infrastructure, written up with the attack, detection and hardening behind each one.
+Projects, labs, tools and guides across systems, infrastructure, security and IAM, written up with the attack, detection and hardening behind each one.
 
 ## What's on the site
 
