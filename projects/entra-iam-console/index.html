@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Entra IAM Console: Joiner-Mover-Leaver for the Helpdesk | Alex Mateescu</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="description" content="A Windows console over my PowerShell joiner-mover-leaver automation: helpdesk staff onboard, move and offboard cloud and hybrid users, one at a time or in bulk, with a preview before every change." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Entra IAM Console | Alex Mateescu" />
+  <meta property="og:description" content="A Windows console over my PowerShell joiner-mover-leaver automation: helpdesk staff onboard, move and offboard cloud and hybrid users, one at a time or in bulk, with a preview before every change." />
+  <meta property="og:url" content="https://hawkode.github.io/projects/entra-iam-console/" />
+
+  <link rel="stylesheet" href="../../style.css" />
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Evidence figures (scoped to this page, matches the site's green/dark theme) -->
+  <style>
+    .evidence { margin: 20px 18px 0 0; }
+    .evidence img {
+      width: 100%;
+      border: 1px solid rgba(22, 163, 74, 0.28);
+      border-radius: 8px;
+      box-shadow: 0 0 14px rgba(22, 163, 74, 0.08);
+      display: block;
+    }
+    .evidence figcaption {
+      color: #4ade80;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    table.spec { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+    table.spec th, table.spec td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(34, 197, 94, 0.18); vertical-align: top; }
+    table.spec th { color: #bbf7d0; font-weight: 600; }
+    table.spec td:first-child { color: #86efac; }
+    .evidence img { width: auto; max-width: 100%; }
+    pre.console {
+      background: #0b1220;
+      border: 1px solid rgba(34, 197, 94, 0.22);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 18px 18px 0 0;
+      font-family: monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    pre.console .p { color: #4ade80; }
+    pre.console .e { color: #f87171; }
+    pre.console .w { color: #fbbf24; }
+    pre.console .c { color: #64748b; }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- LEFT PANEL -->
+    <aside class="sidebar">
+
+      <section class="sidebar-block intro">
+        <h1>Alex Mateescu</h1>
+        <p class="role">Systems, Infrastructure, Security &amp; IAM</p>
+
+        <div class="contact">
+          <p><a href="mailto:al3ksmatee@gmail.com" style="color:inherit;">al3ksmatee@gmail.com</a></p>
+
+          <div class="social-icons">
+            <a href="https://www.linkedin.com/in/hawkode" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin"></i>
+            </a>
+
+            <a href="https://github.com/Hawkode" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+
+            <a href="https://www.credly.com/users/alexandru-mateescu.6fc48efb" target="_blank" rel="noopener noreferrer" aria-label="Credly">
+              <i class="fa-solid fa-certificate"></i>
+            </a>
+
+            <a href="https://tryhackme.com/p/Hawkode" target="_blank" rel="noopener noreferrer" aria-label="TryHackMe">
+              <i class="fa-solid fa-user-secret"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sidebar-block">
+        <h2>Project</h2>
+        <p>
+          A Windows desktop console over my PowerShell joiner-mover-leaver automation, built so
+          helpdesk staff can onboard, move and offboard users safely, one at a time or in bulk,
+          for cloud-only and hybrid accounts.
+        </p>
+      </section>
+
+      <nav class="sidebar-block menu">
+        <a href="../../#about">About Me</a>
+        <a href="../../#skills">Core Skills</a>
+        <a href="../" class="active">Projects & Labs</a>
+        <a href="../../#guides">Guides</a>
+        <a href="../../#certifications">Certifications</a>
+        <a href="../../#cv">CV</a>
+      </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <section class="content-section">
+        <p class="section-label">Automation &middot; Identity</p>
+        <h2>Entra IAM Console: Joiner-Mover-Leaver for the Helpdesk</h2>
+
+        <p>
+          My <a href="https://github.com/Hawkode/entra-iam-automation" target="_blank" rel="noopener noreferrer">entra-iam-automation</a>
+          scripts handle joiners, movers and leavers in Entra ID and hybrid Active Directory. They
+          work, but only for someone comfortable in PowerShell. Helpdesk staff do most of this work,
+          so I designed a console on top of the scripts.
+        </p>
+
+        <p>
+          The console holds no lifecycle logic of its own. It builds the parameters, shows the exact
+          command it will run, previews it with <code>-WhatIf</code>, and only then runs the same
+          tested scripts. One source of truth, and nothing hidden from the operator.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <p class="section-label">Project Snapshot</p>
+        <h2>Overview</h2>
+
+        <div class="grid">
+          <div class="card">
+            <h3>What I Built</h3>
+            <ul>
+              <li>A WPF console with New starter, Move a user, Offboard a leaver and Reports pages</li>
+              <li>One user or many on every lifecycle page: typed in or loaded from a CSV</li>
+              <li>Cloud-only and synced users in the same list, each sent to the right script</li>
+              <li>A preview of every row before anything changes</li>
+              <li>Sign-in through its own app registration, with role-aware locking</li>
+              <li>A results CSV per batch and an audit record of every run, with the operator and ticket</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Skills Demonstrated</h3>
+            <ul>
+              <li>PowerShell GUI development (WPF, XAML)</li>
+              <li>Microsoft Graph and hybrid AD automation</li>
+              <li>App registrations and delegated Graph permissions</li>
+              <li>Designing safe tools for non-specialist operators</li>
+              <li>Pester tests and CI on every push</li>
+              <li>Release management and lab testing, cloud and hybrid</li>
+            </ul>
+          </div>
+        </div>
+
+        <table class="spec">
+          <tr><th>Page</th><th>What it does</th><th>Tested in the hybrid lab</th></tr>
+          <tr><td>New starter</td><td>Creates the account, sets department, title and manager, assigns the licence</td><td>2 hybrid users created in AD, synced and licensed in 37 seconds</td></tr>
+          <tr><td>Move a user</td><td>Changes department, title and manager; dynamic groups move the access</td><td>9 cloud and synced users previewed in one list; a batch moved with one sync</td></tr>
+          <tr><td>Offboard a leaver</td><td>Disables, resets the password, revokes sessions, removes licences and groups</td><td>A cloud and a synced leaver offboarded in full in 46 seconds</td></tr>
+          <tr><td>Reports</td><td>Read-only checks: stale accounts, MFA, standing admins, risky apps and more</td><td>Every report run, one CSV each</td></tr>
+        </table>
+      </section>
+
+      <section class="content-section">
+        <p class="section-label">Feature &middot; Many Users</p>
+        <h2>Bulk Changes, Cloud and Hybrid in One Run</h2>
+
+        <p>
+          Batches are where the time goes: a new team starting on the same Monday, a department
+          restructure, a round of leavers. Each lifecycle page takes up to 50 people (10 leavers),
+          checks every row first, and won&rsquo;t run the batch until every row passes, so nothing
+          is left half-done. Hybrid users are created or changed in AD, then one delta sync covers the batch.
+        </p>
+
+        <figure class="evidence">
+          <img src="img/01-new-starter-many-users.png" alt="New starter page in Many users mode: two hybrid users created, temporary passwords masked" />
+          <figcaption>Two hybrid new starters created in one run. Temporary passwords stay masked, and are wiped when the operator leaves the page.</figcaption>
+        </figure>
+
+        <figure class="evidence">
+          <img src="img/02-move-many-users.png" alt="Move a user page in Many users mode: one cloud and one hybrid user moved from Finance to HR" />
+          <figcaption>A cloud-only and a synced user moved together. The synced user also moves to the HR OU in AD.</figcaption>
+        </figure>
+
+        <p class="tags">
+          WPF &bull; Microsoft Graph &bull; Entra Connect &bull; Bulk CSV
+        </p>
+      </section>
+
+      <section class="content-section">
+        <p class="section-label">Feature &middot; Safety</p>
+        <h2>Hard to Get Wrong</h2>
+
+        <p>
+          A helpdesk tool that can disable accounts in bulk needs guard rails. The riskiest action,
+          offboarding, has the most of them.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Before Anything Changes</h3>
+            <ul>
+              <li>A ticket number on every run, checked against the ticket system&rsquo;s format</li>
+              <li>Preview first: the action button stays locked until a clean preview</li>
+              <li>Leavers: the operator types the number of leavers, then confirms Yes/No (No by default)</li>
+              <li>Change the list after a preview, and the preview has to run again</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Access and Secrets</h3>
+            <ul>
+              <li>Operators sign in as themselves, through the console&rsquo;s own app registration</li>
+              <li>Pages lock by Entra role: a User Administrator gets lifecycle pages, not Reports</li>
+              <li>Temporary passwords are never written to the CSV or the log</li>
+              <li>The console stores no secrets</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="evidence">
+          <img src="img/03-offboard-preview.png" alt="Offboard a leaver preview: checks passed for 2 leavers, Offboard users locked until 2 is typed" />
+          <figcaption>Preview passed for two leavers. Offboard users stays locked until the operator types 2.</figcaption>
+        </figure>
+
+        <figure class="evidence">
+          <img src="img/04-offboard-done.png" alt="Offboard a leaver result: two leavers offboarded, one cloud and one hybrid, no manual items" />
+          <figcaption>Both leavers offboarded in full, one after the other, with a results CSV to attach to the tickets.</figcaption>
+        </figure>
+
+        <p class="tags">
+          Least Privilege &bull; App Registrations &bull; Audit Logging &bull; Safe Offboarding
+        </p>
+      </section>
+
+      <section class="content-section">
+        <p class="section-label">Feature &middot; Reports</p>
+        <h2>Read-Only Checks</h2>
+
+        <p>
+          The Reports page runs the automation&rsquo;s read-only reports and writes a CSV for each:
+          stale accounts, MFA registration, standing admins, risky app permissions, manager coverage,
+          unused licences, app credential expiry and group owners. An AD hygiene report appears when
+          the ActiveDirectory module is available.
+        </p>
+
+        <figure class="evidence">
+          <img src="img/05-reports.png" alt="Reports page listing eight read-only reports with the licence each needs" />
+          <figcaption>Each report shows which Entra licence it needs, so nobody runs a P2 report on a P1 tenant and wonders why it&rsquo;s empty.</figcaption>
+        </figure>
+      </section>
+
+      <section class="content-section">
+        <p class="section-label">Scope &amp; Honesty</p>
+        <h2>Lab vs Production</h2>
+
+        <div class="list">
+          <p>
+            <strong>Status:</strong> release candidate (v1.0.0-rc.3). Every page is tested in the
+            lab, cloud-only and hybrid. Version 1.0.0 follows a pilot in a real tenant.
+          </p>
+          <p>
+            <strong>Ran on the DC:</strong> only to fit the lab in 16 GB. In production the console
+            runs on a domain-joined admin workstation, never a domain controller.
+          </p>
+          <p>
+            <strong>Mailbox conversion:</strong> the lab licence has no Exchange plan, so converting
+            a leaver&rsquo;s mailbox to shared is still a script step, not a console button.
+          </p>
+          <p>
+            <strong>Code:</strong> the console&rsquo;s repository is private. The automation it
+            drives is public, with its tests and releases.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <p class="section-label">Next</p>
+        <h2>Pilot</h2>
+
+        <p>
+          Next is a pilot in a real tenant, to test what the lab can&rsquo;t: mailbox conversion,
+          OneDrive handover and a row failing in the middle of a batch.
+        </p>
+
+        <p>
+          <a class="button" href="https://github.com/Hawkode/entra-iam-automation" target="_blank" rel="noopener noreferrer">The Automation on GitHub</a>
+          <a class="button" href="../hybrid-hardening-lab/">The Hybrid Lab</a>
+          <a class="button" href="../">Back to Projects</a>
+        </p>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
