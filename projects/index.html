@@ -379,132 +379,39 @@
           </p>
         </article>
 
-        <article class="project">
-          <h3>Network Recon Lab: Nmap and a Python Scanner</h3>
+        <h3>Earlier Labs</h3>
+        <p>Smaller labs from when I was building the basics, each with its notes on GitHub.</p>
 
+        <div class="list">
           <p>
-            Service discovery and NSE vulnerability checks with Nmap against lab hosts, plus a
-            small, tested Python TCP connect scanner that shows what a port scan does at the socket
-            level, and how both look to a defender.
+            <strong>Network Recon: Nmap and a Python Scanner:</strong> Service discovery and NSE checks, plus a tested Python TCP connect scanner.
+            <a href="../guides/nmap-security-assessment/">Write-up</a> &middot; <a href="https://github.com/Hawkode/nmap-security-assessment" target="_blank" rel="noopener noreferrer">GitHub</a>
           </p>
-
-          <p class="tags">
-            Nmap &bull; NSE &bull; Python &bull; Sockets &bull; Reconnaissance &bull; Detection
-          </p>
-
           <p>
-            <a href="../guides/nmap-security-assessment/">Read project details</a> &middot;
-            <a href="https://github.com/Hawkode/nmap-security-assessment" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <strong>Splunk Security Log Collection:</strong> Windows and Linux security logs into Splunk with the Universal Forwarder, rsyslog and auditd.
+            <a href="https://github.com/Hawkode/splunk-security-logs" target="_blank" rel="noopener noreferrer">GitHub</a>
           </p>
-        </article>
-
-        <article class="project">
-          <h3>Splunk Security Log Collection</h3>
-
           <p>
-            Getting Windows and Linux security logs into Splunk: Universal Forwarder inputs,
-            rsyslog over TCP, auditd for command execution, and starter searches for failed logons
-            and SSH brute force. The groundwork for the Splunk detection lab above.
+            <strong>Windows Defender Firewall:</strong> Profile-scoped rules in the GUI and PowerShell, firewall logging and the events behind rule changes.
+            <a href="https://github.com/Hawkode/Windows-Defender-Firewall-Lab" target="_blank" rel="noopener noreferrer">GitHub</a>
           </p>
-
-          <p class="tags">
-            Splunk &bull; Universal Forwarder &bull; rsyslog &bull; auditd &bull; SPL &bull; SIEM
-          </p>
-
           <p>
-            <a href="https://github.com/Hawkode/splunk-security-logs" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <strong>Snort IDS:</strong> Rules for ping, SSH attempts and brute force, tested on live traffic and a PCAP, then tuned to cut noise.
+            <a href="https://github.com/Hawkode/Snort-Lab" target="_blank" rel="noopener noreferrer">GitHub</a>
           </p>
-        </article>
-
-        <article class="project">
-          <h3>Windows Defender Firewall Lab</h3>
-
           <p>
-            Profile-scoped inbound and outbound rules, the same rules in PowerShell, firewall
-            logging and the Security events (4946, 4950, 5157) that show rule changes and blocked
-            connections, and how I would deploy it through Group Policy.
+            <strong>OpenVAS Vulnerability Scanning:</strong> A Greenbone scan turned into a fix order by severity, exposure and the Cyber Essentials 14-day window.
+            <a href="https://github.com/Hawkode/OpenVAS-Vulnerability-Scanning" target="_blank" rel="noopener noreferrer">GitHub</a>
           </p>
-
-          <p class="tags">
-            Windows Defender Firewall &bull; PowerShell &bull; Event IDs &bull; Group Policy &bull; Host Security
-          </p>
-
           <p>
-            <a href="https://github.com/Hawkode/Windows-Defender-Firewall-Lab" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <strong>Penetration Testing: Metasploitable 2:</strong> Three exploits on a vulnerable VM, each with how it shows in logs and what would have stopped it.
+            <a href="https://github.com/Hawkode/Penetration-testing-techniques-Metasploitable-2-" target="_blank" rel="noopener noreferrer">GitHub</a>
           </p>
-        </article>
-
-        <article class="project">
-          <h3>Snort Lab</h3>
-
           <p>
-            Snort 2.9 rules for ping, SSH connection attempts and SSH brute force, tested on live
-            traffic and a PCAP, then tightened: SYN-only matching, local SID ranges and a
-            <code>detection_filter</code> threshold to cut noise.
+            <strong>Password Cracking:</strong> Offline RAR5 cracking with John the Ripper, and why a slow hash doesn&rsquo;t save a dictionary password.
+            <a href="https://github.com/Hawkode/Password-Cracking" target="_blank" rel="noopener noreferrer">GitHub</a>
           </p>
-
-          <p class="tags">
-            Snort &bull; IDS &bull; Rule Writing &bull; PCAP Analysis &bull; Network Monitoring
-          </p>
-
-          <p>
-            <a href="https://github.com/Hawkode/Snort-Lab" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-          </p>
-        </article>
-
-        <article class="project">
-          <h3>OpenVAS Vulnerability Scanning</h3>
-
-          <p>
-            Running and reading a Greenbone/OpenVAS scan against a lab target, then turning the
-            report into a fix order: severity, exploitability, exposure, and the Cyber Essentials
-            14-day window for high and critical issues.
-          </p>
-
-          <p class="tags">
-            OpenVAS &bull; Greenbone &bull; Vulnerability Management &bull; Risk Prioritisation &bull; Remediation
-          </p>
-
-          <p>
-            <a href="https://github.com/Hawkode/OpenVAS-Vulnerability-Scanning" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-          </p>
-        </article>
-
-        <article class="project">
-          <h3>Penetration Testing Lab: Metasploitable 2</h3>
-
-          <p>
-            Exploiting PHP-CGI argument injection, the vsftpd 2.3.4 backdoor and SSH brute force
-            on a deliberately vulnerable VM, with screenshots, and for each attack how it works,
-            how it shows up in logs, and what would have prevented it.
-          </p>
-
-          <p class="tags">
-            Metasploit &bull; Nmap &bull; Kali Linux &bull; Exploitation &bull; Detection &bull; Hardening
-          </p>
-
-          <p>
-            <a href="https://github.com/Hawkode/Penetration-testing-techniques-Metasploitable-2-" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-          </p>
-        </article>
-
-        <article class="project">
-          <h3>Password Cracking Lab</h3>
-
-          <p>
-            Recovering RAR5 archive passwords offline with John the Ripper and wordlists, and
-            why it worked: a slow hash doesn't save a dictionary password, and offline attacks
-            leave no logs.
-          </p>
-
-          <p class="tags">
-            John the Ripper &bull; Hash Cracking &bull; Wordlists &bull; Password Policy
-          </p>
-
-          <p>
-            <a href="https://github.com/Hawkode/Password-Cracking" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-          </p>
-        </article>
+        </div>
       </section>
 
       <section id="identity" class="content-section">
